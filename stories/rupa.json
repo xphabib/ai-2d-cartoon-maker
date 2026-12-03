@@ -1,0 +1,149 @@
+{
+  "title": "রাজকন্যা রূপা ও বাঁশির সুর",
+  "channel": "আমার রূপকথা",
+  "fps": 25,
+  "width": 1920,
+  "height": 1080,
+
+  "characters": {
+    "narrator": { "name": "কথক", "voice": "bn-IN-BashkarNeural", "rate": "-8%", "pitch": "-4Hz" },
+    "rupa": {
+      "name": "রূপা", "voice": "bn-BD-NabanitaNeural", "rate": "+0%", "pitch": "+0Hz",
+      "look": { "type": "female", "skin": "#f7d3bd", "hair": "#e8bf62", "hairShade": "#c9993f", "hairStyle": "long",
+                "outfit": "gown", "dress": "#b3203b", "dressShade": "#861530", "trim": "#f3d27a", "eyes": "#3d8fd6", "crown": true }
+    },
+    "mitu": {
+      "name": "মিতু", "voice": "bn-IN-TanishaaNeural", "rate": "+0%", "pitch": "+0Hz",
+      "look": { "type": "female", "skin": "#f3c9a8", "hair": "#8a5a34", "hairShade": "#6a4224", "hairStyle": "wavy",
+                "outfit": "gown", "dress": "#8a5cc2", "dressShade": "#6a3f9f", "trim": "#efe2ff", "eyes": "#3f9d5b", "crown": false }
+    },
+    "ayan": {
+      "name": "অয়ন", "voice": "bn-BD-PradeepNeural", "rate": "+0%", "pitch": "+2Hz",
+      "look": { "type": "male", "skin": "#e9b98f", "hair": "#2b1d17", "hairShade": "#1a110d", "hairStyle": "short",
+                "outfit": "tunic", "dress": "#f2b134", "dressShade": "#cf8f1d", "trim": "#2aa6a0", "pants": "#6b6a4a",
+                "eyes": "#5a3a22", "cap": "#2aa6a0" }
+    },
+    "minister": {
+      "name": "মন্ত্রী", "voice": "bn-IN-BashkarNeural", "rate": "+0%", "pitch": "+0Hz",
+      "look": { "type": "male", "skin": "#e2ad86", "hair": "#4a3426", "hairShade": "#33241a", "hairStyle": "short",
+                "outfit": "robe", "dress": "#4b3b8f", "dressShade": "#352a6b", "trim": "#e8c55a", "eyes": "#4a3020",
+                "beard": true }
+    }
+  },
+
+  "scenes": {
+    "castle_day":  { "background": "castle", "cast": {
+                       "mitu": { "x": 900,  "y": 1000, "scale": 0.95 },
+                       "rupa": { "x": 1120, "y": 1005, "scale": 0.97 } } },
+    "castle_end":  { "background": "castle", "cast": {} },
+    "throne":      { "background": "throne", "cast": {
+                       "rupa":     { "x": 960,  "y": 960, "scale": 1.15 },
+                       "minister": { "x": 1450, "y": 990, "scale": 1.2 },
+                       "mitu":     { "x": 520,  "y": 990, "scale": 1.12 } } },
+    "forest_day":  { "background": "forest", "variant": "day", "cast": {
+                       "mitu": { "x": 520,  "y": 1000, "scale": 1.1 },
+                       "rupa": { "x": 800,  "y": 1000, "scale": 1.12 },
+                       "ayan": { "x": 1500, "y": 1010, "scale": 1.15 } } },
+    "forest_storm":{ "background": "forest", "variant": "storm", "cast": {
+                       "mitu": { "x": 560,  "y": 1000, "scale": 1.1 },
+                       "rupa": { "x": 860,  "y": 1000, "scale": 1.12 },
+                       "ayan": { "x": 1300, "y": 1010, "scale": 1.15 } } },
+    "forest_sunset":{ "background": "forest", "variant": "sunset", "cast": {
+                       "mitu": { "x": 520,  "y": 1000, "scale": 1.1 },
+                       "rupa": { "x": 860,  "y": 1000, "scale": 1.12 },
+                       "ayan": { "x": 1280, "y": 1010, "scale": 1.15 } } },
+    "throne_end":  { "background": "throne", "cast": {
+                       "mitu":     { "x": 470,  "y": 990, "scale": 1.12 },
+                       "rupa":     { "x": 820,  "y": 960, "scale": 1.15 },
+                       "ayan":     { "x": 1140, "y": 990, "scale": 1.15 },
+                       "minister": { "x": 1500, "y": 990, "scale": 1.2 } } }
+  },
+
+  "beats": [
+    { "scene": "castle_end", "speaker": null, "text": "", "duration": 3.5, "title": true, "camera": "wide" },
+
+    { "scene": "castle_day", "speaker": "narrator", "camera": ["zoom:1.7,960,360", "wide"], "cameraDur": 5,
+      "walk": { "rupa": { "from": -150, "to": 1120, "delay": 0.5 }, "mitu": { "from": -380, "to": 900, "delay": 0.5 } },
+      "emotion": { "rupa": "happy", "mitu": "happy" },
+      "text": "অনেক দিন আগে, পাহাড়ঘেরা এক সুন্দর রাজ্যে থাকত রাজকন্যা রূপা। রূপা ছিল ভীষণ জেদি।" },
+
+    { "scene": "throne", "speaker": "minister", "camera": ["wide", "medium:minister"], "cameraDur": 3.2,
+      "walk": { "minister": { "from": 2150, "to": 1450 } },
+      "emotion": { "minister": "neutral", "rupa": "neutral" }, "gesture": { "minister": "open" },
+      "text": "রাজকন্যা, প্রজারা চায় গ্রামে একটা নতুন পাঠশালা হোক।" },
+
+    { "scene": "throne", "speaker": "rupa", "camera": ["medium:rupa", "face:rupa"], "emotion": { "rupa": "angry" },
+      "gesture": { "rupa": "cross" },
+      "text": "না! আমার রাজ্যে কিছুই বদলাবে না। যেমন আছে, তেমনই থাকবে!" },
+
+    { "scene": "throne", "speaker": "mitu", "camera": "two:mitu,rupa", "emotion": { "mitu": "sad", "rupa": "angry" },
+      "view": { "mitu": "right" }, "gesture": { "mitu": "heart", "rupa": "cross" },
+      "text": "রূপা, একবার ভেবে দেখো না।" },
+
+    { "scene": "throne", "speaker": "rupa", "camera": ["two:mitu,rupa", "wide"], "cameraDur": 2,
+      "emotion": { "rupa": "angry", "mitu": "sad", "minister": "sad" },
+      "view": { "rupa": "back" }, "gesture": { "rupa": "stop" },
+      "text": "আর একটা কথাও না, মিতু!" },
+
+    { "scene": "throne", "duration": 3.4, "camera": "wide",
+      "view": { "mitu": "front" },
+      "walk": { "rupa": { "to": 2250 } }, "look": { "mitu": "rupa", "minister": "rupa" } },
+
+    { "scene": "forest_day", "speaker": "narrator", "camera": ["zoom:1.25,1300,480", "wide"], "cameraDur": 6,
+      "walk": { "rupa": { "from": -260, "to": 800, "delay": 1.2 }, "mitu": { "from": -460, "to": 520, "delay": 1.2 } },
+      "gesture": { "ayan": "flute" }, "emotion": { "ayan": "happy", "rupa": "neutral", "mitu": "happy" },
+      "look": { "ayan": "camera" },
+      "text": "পরদিন রূপা আর মিতু বনের পথে বেড়াতে গেল। সেখানে এক ছেলে মনের আনন্দে বাঁশি বাজাচ্ছিল।" },
+
+    { "scene": "forest_day", "speaker": "ayan", "camera": ["full:ayan", "medium:ayan"], "emotion": { "ayan": "happy" },
+      "walk": { "ayan": { "to": 1180 } }, "gesture": { "ayan": "wave" }, "view": { "rupa": "right" },
+      "text": "শুভ সকাল, রাজকন্যা! আমার বাঁশির সুর কেমন লাগল?" },
+
+    { "scene": "forest_day", "speaker": "rupa", "camera": ["medium:rupa", "close:rupa"], "emotion": { "rupa": "angry", "ayan": "surprised" },
+      "view": { "rupa": "right" }, "gesture": { "rupa": "point" },
+      "text": "এই বনে বাঁশি বাজানো নিষেধ! এখনই চলে যাও!" },
+
+    { "scene": "forest_storm", "speaker": "narrator", "camera": ["wide", "zoom:1.2,900,560"], "thunder": true,
+      "emotion": { "rupa": "scared", "mitu": "scared", "ayan": "surprised" },
+      "gesture": { "rupa": "scared", "mitu": "scared" }, "view": { "ayan": "back" },
+      "text": "হঠাৎ আকাশ কালো হয়ে এল। শুরু হলো প্রবল ঝড় আর বৃষ্টি।" },
+
+    { "scene": "forest_storm", "speaker": "mitu", "camera": ["two:mitu,rupa", "close:mitu"], "emotion": { "mitu": "scared", "rupa": "scared" },
+      "gesture": { "mitu": "scared", "rupa": "scared" }, "view": { "mitu": "right", "ayan": "front" },
+      "text": "রূপা, পুরনো পথটা ভেঙে গেছে! আমরা এখন ফিরব কী করে?" },
+
+    { "scene": "forest_storm", "speaker": "ayan", "camera": ["face:ayan", "medium:ayan"], "emotion": { "ayan": "neutral" },
+      "gesture": { "ayan": "point" }, "thunder": true, "view": { "ayan": "left" },
+      "text": "ভয় পেয়ো না! এই নতুন পথ দিয়ে আমার সাথে এসো।" },
+
+    { "scene": "forest_storm", "duration": 4.2, "camera": "wide",
+      "walk": { "ayan": { "to": 2300 }, "rupa": { "to": 2300, "delay": 0.5 }, "mitu": { "to": 2300, "delay": 0.8 } } },
+
+    { "scene": "forest_sunset", "duration": 4.0, "camera": ["zoom:1.3,700,520", "wide"],
+      "walk": { "ayan": { "from": -200, "to": 1280 }, "rupa": { "from": -400, "to": 860, "delay": 0.3 }, "mitu": { "from": -600, "to": 520, "delay": 0.5 } } },
+
+    { "scene": "forest_sunset", "speaker": "rupa", "camera": ["two:rupa,ayan", "close:rupa"], "emotion": { "rupa": "sad", "ayan": "happy" },
+      "view": { "rupa": "right" }, "gesture": { "rupa": "heart" },
+      "text": "তুমি আমাদের বাঁচালে। অথচ আমি তোমার সাথে কত খারাপ ব্যবহার করেছিলাম।" },
+
+    { "scene": "forest_sunset", "speaker": "ayan", "camera": ["close:ayan", "two:rupa,ayan"], "emotion": { "ayan": "happy", "rupa": "neutral" },
+      "view": { "ayan": "left" }, "gesture": { "ayan": "open" },
+      "text": "রাজকন্যা, নদী যদি বদলাতে না চাইত, তবে কখনও সাগরে পৌঁছাতে পারত না।" },
+
+    { "scene": "throne_end", "speaker": "rupa", "camera": ["wide", "medium:rupa"], "emotion": { "rupa": "happy", "ayan": "happy", "mitu": "happy", "minister": "happy" },
+      "gesture": { "rupa": "open" },
+      "text": "মন্ত্রীমশাই, গ্রামে নতুন পাঠশালা হবে। আর অয়ন সেখানে সবাইকে গান শেখাবে!" },
+
+    { "scene": "throne_end", "speaker": "minister", "camera": ["medium:minister", "wide"], "cameraDur": 1.5,
+      "emotion": { "rupa": "happy", "ayan": "happy", "mitu": "happy", "minister": "happy" },
+      "gesture": { "minister": "celebrate", "mitu": "celebrate", "ayan": "celebrate", "rupa": "heart" },
+      "text": "জয় হোক রাজকন্যা রূপার!" },
+
+    { "scene": "throne_end", "speaker": "narrator", "camera": ["wide", "zoom:1.3,960,560"],
+      "emotion": { "rupa": "happy", "ayan": "happy", "mitu": "happy", "minister": "happy" },
+      "look": { "rupa": "camera", "ayan": "camera", "mitu": "camera", "minister": "camera" },
+      "text": "সেদিন রূপা শিখল, ভালো পরিবর্তনকে ভয় না পেয়ে আনন্দের সাথে গ্রহণ করতে হয়।" },
+
+    { "scene": "castle_end", "speaker": null, "text": "", "duration": 3.0, "ending": true, "camera": "wide" }
+  ]
+}

@@ -1,0 +1,352 @@
+{
+  "title": "ফাঁসির সেলে এক রাত",
+  "channel": "আমার রূপকথা",
+  "fps": 25,
+  "width": 1920,
+  "height": 1080,
+
+  "characters": {
+    "narrator": { "name": "কথক" },
+    "kashem": {
+      "name": "কাসেম",
+      "look": {
+        "type": "male", "skin": "#d6a076", "hair": "#1f1a18", "hairShade": "#120f0d", "hairStyle": "short",
+        "outfit": "uniform", "dress": "#9c8d64", "dressShade": "#7a6d49", "trim": "#d9b54a",
+        "pants": "#7b6f4d", "eyes": "#3a2518", "cap": "#6e6242", "capStyle": "guard", "moustache": true
+      }
+    },
+    "anwar": {
+      "name": "আনোয়ার সাহেব",
+      "look": {
+        "type": "male", "skin": "#dfa982", "hair": "#d9dce0", "hairShade": "#a8aeb5", "hairStyle": "short",
+        "outfit": "panjabi", "dress": "#dedad0", "dressShade": "#bfb9ac", "trim": "#c9c4b8",
+        "pants": "#cfcac0", "eyes": "#3d2b1f", "beard": true
+      }
+    },
+    "anwar_rich": {
+      "name": "চেয়ারম্যান আনোয়ার",
+      "look": {
+        "type": "male", "skin": "#e3b18a", "hair": "#e3e6ea", "hairShade": "#b4bac2", "hairStyle": "short",
+        "outfit": "panjabi", "dress": "#f8f6f0", "dressShade": "#dcd7cc", "trim": "#e6dfc8",
+        "vest": "#262830", "pants": "#f2efe8", "eyes": "#3d2b1f", "beard": true
+      }
+    },
+    "partner": {
+      "name": "অংশীদার",
+      "look": {
+        "type": "male", "skin": "#dca47c", "hair": "#1c1816", "hairShade": "#0f0d0c", "hairStyle": "short",
+        "outfit": "suit", "dress": "#2d3240", "dressShade": "#1d212b", "trim": "#8c1d2c",
+        "pants": "#242834", "eyes": "#2c1d15", "moustache": true
+      }
+    },
+    "witness": {
+      "name": "সাক্ষী",
+      "look": {
+        "type": "male", "skin": "#d49b72", "hair": "#2a201b", "hairShade": "#1a1310", "hairStyle": "short",
+        "outfit": "panjabi", "dress": "#7a90a8", "dressShade": "#5b7087", "trim": "#6c8299",
+        "pants": "#42464f", "eyes": "#332218"
+      }
+    }
+  },
+
+  "scenes": {
+    "cell_night": {
+      "background": "prison_cell", "variant": "night",
+      "cast": {
+        "anwar":  { "x": 620,  "y": 995, "scale": 1.14 },
+        "kashem": { "x": 1340, "y": 995, "scale": 1.15 }
+      }
+    },
+    "cell_eclipse1": {
+      "background": "prison_cell", "variant": "eclipse_start",
+      "cast": {
+        "anwar":  { "x": 620,  "y": 995, "scale": 1.14 },
+        "kashem": { "x": 1340, "y": 995, "scale": 1.15 }
+      }
+    },
+    "cell_eclipse2": {
+      "background": "prison_cell", "variant": "eclipse_half",
+      "cast": {
+        "anwar":  { "x": 620,  "y": 995, "scale": 1.14 },
+        "kashem": { "x": 1340, "y": 995, "scale": 1.15 }
+      }
+    },
+    "cell_dawn": {
+      "background": "prison_cell", "variant": "dawn",
+      "cast": {
+        "anwar":  { "x": 620,  "y": 995, "scale": 1.14 },
+        "kashem": { "x": 1340, "y": 995, "scale": 1.15 }
+      }
+    },
+    "factory_day": {
+      "background": "factory",
+      "cast": {
+        "anwar_rich": { "x": 640,  "y": 1000, "scale": 1.14 },
+        "partner":    { "x": 1340, "y": 1000, "scale": 1.14 }
+      }
+    },
+    "court_trial": {
+      "background": "courtroom",
+      "cast": {
+        "anwar_rich": { "x": 640,  "y": 1000, "scale": 1.12 },
+        "partner":    { "x": 1220, "y": 1000, "scale": 1.14 },
+        "witness":    { "x": 1540, "y": 1000, "scale": 1.10 }
+      }
+    },
+    "fair_night": {
+      "background": "fair",
+      "cast": {
+        "anwar":  { "x": 620,  "y": 1005, "scale": 1.05 },
+        "kashem": { "x": 1320, "y": 1005, "scale": 1.05 }
+      }
+    },
+    "river_gold": {
+      "background": "river",
+      "cast": {
+        "anwar":  { "x": 460,  "y": 1005, "scale": 1.04 },
+        "kashem": { "x": 1460, "y": 1005, "scale": 1.04 }
+      }
+    }
+  },
+
+  "beats": [
+    { "scene": "cell_night", "speaker": null, "text": "", "duration": 3.0, "title": true, "camera": "wide" },
+
+    { "scene": "cell_night", "speaker": "kashem", "audioStart": 0.20, "audioEnd": 3.25,
+      "camera": ["wide", "medium:kashem"], "walk": { "kashem": { "from": 2150, "to": 1340 } },
+      "view": { "anwar": "right" }, "emotion": { "kashem": "neutral", "anwar": "neutral" },
+      "text": "ফাঁসির রায় হওয়া একটা মানুষ এক রাতে আমারে কইলো—" },
+
+    { "scene": "cell_night", "speaker": "anwar", "audioStart": 5.40, "audioEnd": 6.90,
+      "camera": ["medium:anwar", "face:anwar"], "view": { "anwar": "right", "kashem": "left" },
+      "emotion": { "anwar": "happy" }, "gesture": { "anwar": "heart" },
+      "text": "কাসেম, আমি আজ জীবনের সবচেয়ে ধনী।" },
+
+    { "scene": "cell_night", "speaker": "kashem", "audioStart": 8.05, "audioEnd": 14.35,
+      "camera": "two:anwar,kashem", "view": { "kashem": "front" }, "look": { "kashem": "camera" },
+      "emotion": { "kashem": "neutral" },
+      "text": "আমি জেলখানার কারারক্ষী। চাকরির বয়স ২২ বছর। কনডেমড সেলের সামনে রাতের পাহারা ছিল আমার ডিউটি।" },
+
+    { "scene": "cell_night", "speaker": "kashem", "audioStart": 15.20, "audioEnd": 18.15,
+      "camera": ["two:anwar,kashem", "close:anwar"], "view": { "anwar": "front" },
+      "text": "ভিতরে থাকতেন সৈয়দ আনোয়ার সাব, বয়স ৬২।" },
+
+    { "scene": "factory_day", "speaker": "narrator", "audioStart": 18.90, "audioEnd": 25.00,
+      "camera": ["wide", "medium:anwar_rich"], "walk": { "anwar_rich": { "from": -150, "to": 640 } },
+      "emotion": { "anwar_rich": "happy", "partner": "neutral" }, "view": { "partner": "left" },
+      "text": "নারায়ণগঞ্জে সুতার কারখানা ছিল তার। ৬০০ শ্রমিক তার এক কথায় উঠতো, বসতো।" },
+
+    { "scene": "factory_day", "speaker": "narrator", "audioStart": 25.00, "audioEnd": 30.85,
+      "camera": ["medium:anwar_rich", "two:anwar_rich,partner"], "view": { "anwar_rich": "right" },
+      "gesture": { "anwar_rich": "open", "partner": "cross" },
+      "text": "এলাকার মানুষ ডাকতো চেয়ারম্যান সাব। সাদা পাঞ্জাবি, সাদা গাড়ি। মেয়ের বিয়াতে নাকি তিন হাজার মানুষ খাইছিলো।" },
+
+    { "scene": "court_trial", "speaker": "narrator", "audioStart": 31.70, "audioEnd": 37.30,
+      "camera": ["wide", "two:anwar_rich,partner"], "view": { "anwar_rich": "right", "partner": "left" },
+      "emotion": { "partner": "angry", "anwar_rich": "surprised" }, "gesture": { "partner": "point" },
+      "text": "তারপর তার ব্যবসার অংশীদার তারে একটা খুনের মামলায় ফাঁসাইলো। মামলা চললো সাত বছর।" },
+
+    { "scene": "court_trial", "speaker": "narrator", "audioStart": 38.10, "audioEnd": 44.40,
+      "camera": ["medium:partner", "close:anwar_rich"], "emotion": { "anwar_rich": "sad", "partner": "happy" },
+      "gesture": { "partner": "cross" },
+      "text": "উকিলের খরচ জোগাইতে জোগাইতে গাড়ি গেলো, বাড়ি গেলো, কারখানা চইলা গেলো সেই অংশীদারের হাতে।" },
+
+    { "scene": "court_trial", "speaker": "narrator", "audioStart": 45.05, "audioEnd": 49.10,
+      "camera": "two:anwar_rich,witness", "view": { "witness": "back" }, "emotion": { "anwar_rich": "sad" },
+      "text": "যে মানুষগুলা একদিন তার পায়ে সালাম করতো, আদালতে তারা মুখ ঘুরায়া রাখলো।" },
+
+    { "scene": "court_trial", "speaker": "narrator", "audioStart": 49.95, "audioEnd": 52.15,
+      "camera": ["medium:anwar_rich", "face:anwar_rich"], "view": { "anwar_rich": "front" },
+      "emotion": { "anwar_rich": "scared" },
+      "text": "দুইজন সাক্ষীও দিলো। তারপর রায়— ফাঁসি।" },
+
+    { "scene": "cell_night", "speaker": "kashem", "audioStart": 54.30, "audioEnd": 62.40,
+      "camera": ["wide", "medium:kashem"], "view": { "kashem": "front", "anwar": "back" },
+      "emotion": { "kashem": "angry" }, "gesture": { "kashem": "cross" }, "look": { "kashem": "camera" },
+      "text": "প্রথম রাতে আমি নিজের কাছে একটা কথা লুকাই নাই। মনে মনে আমি খুশি হইছিলাম। ২২ বছর বড়লোকের গাড়ির ধুলায় খাড়াইছি।" },
+
+    { "scene": "cell_night", "speaker": "kashem", "audioStart": 63.05, "audioEnd": 67.90,
+      "camera": "close:kashem", "emotion": { "kashem": "sad" }, "gesture": { "kashem": "think" },
+      "text": "ভাবছিলাম, এইবার বোঝো কেমন লাগে। এইটা আমার দোষ, আজ আমি স্বীকার করি।" },
+
+    { "scene": "cell_night", "speaker": "narrator", "audioStart": 68.70, "audioEnd": 75.40,
+      "camera": ["wide", "close:anwar"], "view": { "anwar": "back", "kashem": "left" },
+      "emotion": { "anwar": "neutral" },
+      "text": "কিন্তু আনোয়ার সাব কানলেন না। না প্রথম রাতে, না দশম রাতে। দিনে দেয়ালের দিকে চাইয়া থাকতেন, রাতে জাইগা থাকতেন।" },
+
+    { "scene": "cell_eclipse1", "speaker": "narrator", "audioStart": 76.20, "audioEnd": 88.50,
+      "camera": ["zoom:1.55,520,240", "wide"], "cameraDur": 6.5,
+      "view": { "anwar": "front", "kashem": "left" }, "emotion": { "anwar": "neutral", "kashem": "surprised" },
+      "text": "১৯ দিনের মাথায় এক রাতে, ২টা ১৫-র দিকে, জানালা দিয়া পূর্ণিমার চাঁদের আলো আসতেছিলো। হঠাৎ চাঁদের একপাশ কালো হইয়া আসতেছে!" },
+
+    { "scene": "cell_eclipse1", "speaker": "kashem", "audioStart": 88.50, "audioEnd": 94.50,
+      "camera": "close:kashem", "view": { "kashem": "left" },
+      "emotion": { "kashem": "scared" }, "gesture": { "kashem": "point" },
+      "text": "আমি ডরাইয়া কইলাম— সাব, চাঁদটারে কিসে জানি খাইতাছে!" },
+
+    { "scene": "cell_eclipse1", "speaker": "anwar", "audioStart": 94.50, "audioEnd": 101.30,
+      "camera": ["medium:anwar", "close:anwar"], "view": { "anwar": "right" },
+      "emotion": { "anwar": "happy" }, "gesture": { "anwar": "open" },
+      "text": "উনি হাসলেন। ১৯ দিনে এই প্রথম তার হাসি দেখলাম। কইলেন— ডরাইয়ো না কাসেম, এইটা চন্দ্রগ্রহণ।" },
+
+    { "scene": "cell_eclipse1", "speaker": "anwar", "audioStart": 101.95, "audioEnd": 107.60,
+      "camera": "two:anwar,kashem", "emotion": { "anwar": "happy", "kashem": "neutral" },
+      "text": "পৃথিবীর ছায়া পড়ছে চাঁদের উপর। আগে মানুষ কারণ বুঝতো না, তাই ডর পাইতো। কাসেম, তোমার কি মনে হয় আমি দুর্ভাগা?" },
+
+    { "scene": "cell_eclipse1", "speaker": "kashem", "audioStart": 108.60, "audioEnd": 111.55,
+      "camera": "close:kashem", "emotion": { "kashem": "sad" },
+      "text": "আমি কইলাম— জি সাব।" },
+
+    { "scene": "cell_eclipse1", "speaker": "anwar", "audioStart": 112.20, "audioEnd": 120.75,
+      "camera": ["medium:anwar", "face:anwar"], "emotion": { "anwar": "happy" }, "gesture": { "anwar": "heart" },
+      "text": "১৯ দিন আগে আমিও তাই ভাবছিলাম। কিন্তু আজ আমি জীবনের সবচেয়ে ধনী। ৬২ বছরে ভালো সময় যা শিখাইতে পারে নাই, এই ১৯ দিনের অন্ধকার তা শিখাইছে।" },
+
+    { "scene": "cell_eclipse1", "speaker": "narrator", "audioStart": 121.40, "audioEnd": 126.85,
+      "camera": "wide", "push": 1.06,
+      "text": "আমি করিডরের স্টুলে বইসা রইলাম। উনি মেঝেতে কম্বলের উপর বইসা আস্তে আস্তে কথা কইতে লাগলেন।" },
+
+    { "scene": "cell_eclipse1", "speaker": "anwar", "audioStart": 127.55, "audioEnd": 135.45,
+      "camera": "medium:anwar", "emotion": { "anwar": "neutral" }, "gesture": { "anwar": "open" },
+      "text": "মানুষ নিজের সুখটারে এমন সব জিনিসের লগে বান্ধে, যার উপরে তার কোনো হাত নাই। আইজ টাকা আছে তাই সুখী, কাইল টাকা গেলে অসহায়।" },
+
+    { "scene": "cell_eclipse1", "speaker": "anwar", "audioStart": 136.15, "audioEnd": 140.15,
+      "camera": "two:anwar,kashem",
+      "text": "আইজ মানুষ সালাম দেয় তাই নিজেরে বড় লাগে, কাইল মুখ ঘুরাইলে নিজের থাকাটা নিয়াই প্রশ্ন ওঠে।" },
+
+    { "scene": "cell_eclipse1", "speaker": "anwar", "audioStart": 140.80, "audioEnd": 150.80,
+      "camera": ["close:anwar", "zoom:1.5,520,240"], "gesture": { "anwar": "think" },
+      "text": "যার সুখের চাবি অন্যের পকেটে, সে সুখী না কাসেম, সে ভাড়াটিয়া। চাঁদের কালো ছায়া তখন আরেকটু বাড়লো।" },
+
+    { "scene": "fair_night", "speaker": "anwar", "audioStart": 151.45, "audioEnd": 158.00,
+      "camera": ["wide", "zoom:1.35,960,460"], "view": { "anwar": "right", "kashem": "left" },
+      "emotion": { "anwar": "happy", "kashem": "happy" },
+      "text": "উনি জিগাইলেন— ছোটবেলায় মেলার নাগরদোলায় চড়ছো? আমি কইলাম— দুইবার চড়ছি।" },
+
+    { "scene": "fair_night", "speaker": "anwar", "audioStart": 158.00, "audioEnd": 168.50,
+      "camera": ["zoom:1.35,960,460", "wide"], "gesture": { "anwar": "point" },
+      "text": "যে সিট এখন সবার উপরে, একটু পরেই সেইটা মাটির কাছে। চাকা তো ঘুরেই। কিন্তু উপরে থাকলে আমরা ভুইলা যাই চাকাটা ঘুরতেছে।" },
+
+    { "scene": "fair_night", "speaker": "anwar", "audioStart": 168.50, "audioEnd": 178.20,
+      "camera": ["wide", "medium:anwar"], "emotion": { "anwar": "sad" }, "gesture": { "anwar": "open" },
+      "text": "যে জিনিসের স্বভাবই ঘুরা, তার কাছে থামার আশা করাটাই ভুল। আমি ৪০ বছর উপরের সিটে বইসা আছিলাম। নামার কথা একবারও ভাবি নাই।" },
+
+    { "scene": "cell_eclipse1", "speaker": "anwar", "audioStart": 178.90, "audioEnd": 194.00,
+      "camera": ["medium:anwar", "close:anwar"], "view": { "anwar": "right", "kashem": "left" },
+      "emotion": { "anwar": "neutral" }, "gesture": { "anwar": "think" },
+      "text": "মানুষ টাকা চায় ক্যান? নিরাপত্তার লাইগা, স্বাধীনতার লাইগা। কিন্তু টাকা বাড়লে হারানোর ভয়ও বাড়ে।" },
+
+    { "scene": "cell_eclipse1", "speaker": "anwar", "audioStart": 194.00, "audioEnd": 206.35,
+      "camera": ["two:anwar,kashem", "face:anwar"], "emotion": { "anwar": "sad" },
+      "text": "আমার আলমারিতে তিনটা তালা আছিলো কাসেম, তিন তালা দিয়াও রাতে ঘুম আসতো না। টাকা আমার মালিক হইয়া গেছিলো।" },
+
+    { "scene": "factory_day", "speaker": "anwar_rich", "audioStart": 207.00, "audioEnd": 224.00,
+      "camera": ["wide", "medium:anwar_rich"], "walk": { "anwar_rich": { "from": 480, "to": 980, "delay": 1.0 } },
+      "emotion": { "anwar_rich": "angry", "partner": "neutral" }, "gesture": { "anwar_rich": "point" },
+      "text": "আমার কারখানার গেটে চারজন দারোয়ান থাকতো। ৬০০ মানুষরে হুকুম দিতাম, কিন্তু নিজের রাগ আর লোভের হুকুম মানতাম। অন্যরে চালানো আর নিজেরে চালানো এক জিনিস না।" },
+
+    { "scene": "cell_eclipse1", "speaker": "anwar", "audioStart": 224.00, "audioEnd": 240.70,
+      "camera": ["wide", "close:anwar"], "view": { "anwar": "right", "kashem": "left" },
+      "emotion": { "anwar": "neutral" }, "gesture": { "anwar": "open" },
+      "text": "যে নবাবদের কথায় সৈন্য উঠতো বসতো, তাগো বাড়িতে আজ টিকিট কাইটা ঢুকতে হয়। প্রশংসা পরিচয় দিতে পারে, চরিত্র দিতে পারে না।" },
+
+    { "scene": "cell_eclipse2", "speaker": "kashem", "audioStart": 241.40, "audioEnd": 252.30,
+      "camera": ["medium:kashem", "close:kashem"], "view": { "anwar": "right", "kashem": "left" },
+      "emotion": { "kashem": "angry", "anwar": "neutral" }, "gesture": { "kashem": "open" },
+      "text": "সাব, যে অংশীদার আপনারে ফাঁসাইলো, সে তো আজ আপনার কারখানার মালিক, গাড়িতে ঘুরে। খারাপ মানুষ এত সফল হয় ক্যান?" },
+
+    { "scene": "cell_eclipse2", "speaker": "anwar", "audioStart": 253.00, "audioEnd": 265.85,
+      "camera": "two:anwar,kashem", "gesture": { "anwar": "open" },
+      "text": "দুইজন মানুষ একই জায়গায় যাইতে চাইলো। একজন নিজের পায়ে হাইটা পৌঁছাইলো, আরেকজন পা হারাইয়া পইড়া রইলো। কে বেশি শক্তিশালী? — যে পৌঁছাইছে।" },
+
+    { "scene": "cell_eclipse2", "speaker": "anwar", "audioStart": 267.00, "audioEnd": 280.90,
+      "camera": ["medium:anwar", "face:anwar"], "emotion": { "anwar": "neutral" }, "gesture": { "anwar": "heart" },
+      "text": "জীবনের আসল গন্তব্য টাকা না, একজন পুরা মানুষ হওয়া। যে লোভে নিজের বিবেক হারাইছে, বাইরে যত সম্পদই থাকুক, ভিতরে সে হারা মানুষ।" },
+
+    { "scene": "cell_eclipse2", "speaker": "anwar", "audioStart": 281.55, "audioEnd": 297.70,
+      "camera": ["two:anwar,kashem", "close:kashem"], "emotion": { "kashem": "surprised" },
+      "text": "অন্যায় করার ক্ষমতা আর আসল শক্তি এক জিনিস না। বাইরে জিতছে, ভিতরে হারছে। — তাইলে ওর কিছুই হইবো না?" },
+
+    { "scene": "cell_eclipse2", "speaker": "anwar", "audioStart": 298.35, "audioEnd": 313.05,
+      "camera": ["medium:anwar", "close:anwar"], "gesture": { "anwar": "stop" },
+      "text": "হইবো, হওয়া দরকারও। অন্যায়রে ছাড় দিলে গোটা সমাজ রোগী হইয়া যায়। কিন্তু বিচার আর অন্ধ ঘৃণা এক জিনিস না কাসেম।" },
+
+    { "scene": "cell_eclipse2", "speaker": "anwar", "audioStart": 313.75, "audioEnd": 324.65,
+      "camera": ["two:anwar,kashem", "wide"], "emotion": { "anwar": "neutral", "kashem": "neutral" },
+      "text": "অসুস্থ মানুষটারে আমরা ঘৃণা করি না, বুঝতে চাই তার কী হইছে। আমি ঘৃণা দিয়া নিজের ভিতরটা পোড়াইতে চাই না।" },
+
+    { "scene": "cell_eclipse2", "speaker": "kashem", "audioStart": 325.35, "audioEnd": 329.60,
+      "camera": "close:kashem", "emotion": { "kashem": "sad" }, "gesture": { "kashem": "open" },
+      "text": "নির্দোষ মানুষ কষ্ট পায় কেন সাব? আপনি তো নির্দোষ।" },
+
+    { "scene": "cell_eclipse2", "speaker": "anwar", "audioStart": 330.25, "audioEnd": 343.60,
+      "camera": ["zoom:1.55,520,240", "medium:anwar"], "emotion": { "anwar": "neutral" },
+      "text": "বাইরে তখন চাঁদের অর্ধেকটা অন্ধকার। আমরা প্রত্যেকে জীবনের একটা ছোট টুকরা দেখি। এক ঘণ্টা আগে ভরা চাঁদ আছিলো, এখন মনে হয় চাঁদ মইরা যাইতেছে।" },
+
+    { "scene": "cell_eclipse2", "speaker": "kashem", "audioStart": 344.50, "audioEnd": 354.40,
+      "camera": "two:anwar,kashem", "emotion": { "kashem": "sad" },
+      "text": "যে কারণ জানে না তার তাই মনে হয়। অথচ ছায়াটা সইরা যাইবো। — তাইলে আপনার এই ফাঁসি কি কোনো ভালো কিছুর লাইগা?" },
+
+    { "scene": "cell_eclipse2", "speaker": "anwar", "audioStart": 355.10, "audioEnd": 368.20,
+      "camera": ["medium:anwar", "face:anwar"], "emotion": { "anwar": "sad" }, "gesture": { "anwar": "heart" },
+      "text": "না কাসেম, এইটা আমি কোনোদিন কমু না। নিজের কষ্টটারে আমি কেমনে দেখমু সেইটা আমার হাতে— শুধু হারানোর হিসাব করমু, নাকি নিজেরে নতুন কইরা চিনমু।" },
+
+    { "scene": "cell_eclipse2", "speaker": "kashem", "audioStart": 369.05, "audioEnd": 383.95,
+      "camera": ["medium:kashem", "two:anwar,kashem"], "emotion": { "kashem": "neutral" }, "gesture": { "kashem": "think" },
+      "text": "সাব, হুজুররা কয় আল্লাহ আগে থেইকাই সব জানেন। কাইল আমি কী করমু সেইটাও জানেন। তাইলে আমার দোষ কই?" },
+
+    { "scene": "river_gold", "speaker": "anwar", "audioStart": 384.65, "audioEnd": 394.85,
+      "camera": ["wide", "zoom:1.3,960,640"], "view": { "anwar": "right", "kashem": "left" },
+      "emotion": { "anwar": "happy", "kashem": "neutral" }, "gesture": { "anwar": "point" },
+      "text": "নদীর পাড়ে খাড়াইয়া তুমি যদি একটা মাঝিরে নৌকা বাইতে দেখো, তুমি দেখতেছো বইলা কি নৌকা চলতেছে? না, মাঝি নিজের ইচ্ছায় বাইতেছে।" },
+
+    { "scene": "river_gold", "speaker": "anwar", "audioStart": 396.45, "audioEnd": 410.75,
+      "camera": ["zoom:1.3,960,640", "wide"], "gesture": { "anwar": "open" },
+      "text": "আমরা নৌকার ভিতরে বইসা বাঁকের পর বাঁক পার হই। কিন্তু যিনি সময়ের বাইরে থাইকা পুরা নদীটা একসাথে দেখেন— জানা আর বাধ্য করা এক জিনিস না।" },
+
+    { "scene": "cell_eclipse2", "speaker": "anwar", "audioStart": 411.65, "audioEnd": 418.95,
+      "camera": "medium:anwar", "view": { "anwar": "right", "kashem": "left" }, "emotion": { "anwar": "sad" },
+      "text": "বাধ্য করা হইলে পুরস্কার আর শাস্তির কোনো মানেই থাকতো না। এই মামলা মিথ্যা, কিন্তু আমি নিজের দায় ঝাইড়া ফালাই না।" },
+
+    { "scene": "cell_eclipse2", "speaker": "anwar", "audioStart": 419.85, "audioEnd": 430.25,
+      "camera": ["two:anwar,kashem", "close:kashem"], "emotion": { "anwar": "sad", "kashem": "sad" },
+      "text": "৬০০ শ্রমিকের মধ্যে ৪০ জনরে আমি একদিনের নোটিশে বাইর কইরা দিছিলাম, ঈদের আগের মাসে। দায়টা আমার। আমি মাথা নিচু কইরা রইলাম।" },
+
+    { "scene": "cell_dawn", "speaker": "narrator", "audioStart": 430.95, "audioEnd": 446.15,
+      "camera": ["zoom:1.55,520,240", "wide"], "cameraDur": 6.0,
+      "view": { "anwar": "front", "kashem": "left" }, "emotion": { "anwar": "happy", "kashem": "neutral" },
+      "text": "ভোরের আজান পড়লো। জানলায় চাঁদ আবার সাদা হইয়া আসতেছিলো। রায়ের কাগজে কিছু বদলায় নাই, কিন্তু আনোয়ার সাব বদলাইয়া গেছিলেন।" },
+
+    { "scene": "cell_dawn", "speaker": "anwar", "audioStart": 446.95, "audioEnd": 459.35,
+      "camera": ["wide", "medium:anwar"], "view": { "anwar": "right" },
+      "emotion": { "anwar": "happy" }, "gesture": { "anwar": "open" },
+      "text": "কাসেম, আমার সম্পদ ফিরা আসবো না, ক্ষমতাও না। কিন্তু এই ১৯ দিনে বুঝছি, সব হারাইয়াও মানুষের কাছে তিনটা জিনিস থাকে—" },
+
+    { "scene": "cell_dawn", "speaker": "anwar", "audioStart": 460.20, "audioEnd": 474.15,
+      "camera": ["medium:anwar", "face:anwar"], "emotion": { "anwar": "happy" }, "gesture": { "anwar": "heart" },
+      "text": "চিন্তা করার ক্ষমতা, সত্যরে বোঝার চেষ্টা, আর নিজের সিদ্ধান্তের দায় নেওয়ার সাহস। বাইরের দুনিয়া সবকিছু কাইড়া নিতে পারে—" },
+
+    { "scene": "cell_dawn", "speaker": "anwar", "audioStart": 474.85, "audioEnd": 485.65,
+      "camera": "two:anwar,kashem", "emotion": { "anwar": "happy", "kashem": "neutral" }, "gesture": { "anwar": "open" },
+      "text": "কিন্তু আমি কারে সত্য বইলা মানমু, কোন পথে হাঁটমু, কেমন মানুষ হইয়া থাকমু— এইটা আমারে ছাড়া আর কেউ ঠিক করতে পারবো না।" },
+
+    { "scene": "cell_dawn", "speaker": "kashem", "audioStart": 486.40, "audioEnd": 497.05,
+      "camera": ["medium:kashem", "close:kashem"], "view": { "kashem": "front" }, "look": { "kashem": "camera" },
+      "emotion": { "kashem": "neutral" }, "gesture": { "kashem": "think" },
+      "text": "২২ বছর আমি জেলের ভিতরে মানুষ পাহারা দিছি। সেই রাত পর্যন্ত ভাবি নাই, বাইরের মানুষগুলা আসলে কারে পাহারা দেয়— নিজের পদরে, টাকারে, নামরে।" },
+
+    { "scene": "cell_dawn", "speaker": "kashem", "audioStart": 497.75, "audioEnd": 504.95,
+      "camera": "two:anwar,kashem", "emotion": { "kashem": "sad", "anwar": "happy" }, "gesture": { "kashem": "heart" },
+      "text": "সেইদিন থেইকা কনডেমড সেলের কয়েদিরে আমি আর আসামি ডাকি না, নাম ধইরা ডাকি। প্রথম রাতের সেই খুশিটার লাইগা আমি আজও লজ্জা পাই।" },
+
+    { "scene": "cell_dawn", "speaker": "kashem", "audioStart": 505.65, "audioEnd": 512.55,
+      "camera": ["wide", "medium:anwar"], "view": { "anwar": "front" }, "look": { "anwar": "camera" },
+      "text": "আনোয়ার সাহেবের আপিলের শুনানি এখনো চলতেছে। রায় কী আসবো জানি না।" },
+
+    { "scene": "cell_dawn", "speaker": "kashem", "audioStart": 513.20, "audioEnd": 520.12,
+      "camera": ["medium:kashem", "face:kashem"], "view": { "kashem": "front" }, "look": { "kashem": "camera" },
+      "emotion": { "kashem": "neutral" }, "gesture": { "kashem": "open" },
+      "text": "আপনার পদ, টাকা, নাম— সব যদি একদিন সকালে নাই হইয়া যায়, আপনার ভিতরে এমন কী থাকবো? কমেন্টে লেখেন।" },
+
+    { "scene": "cell_dawn", "speaker": null, "text": "", "duration": 3.5, "ending": true, "camera": "wide" }
+  ]
+}

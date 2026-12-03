@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}svg{display:block}</style></head>
+<body>
+<svg id="svg" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><g id="world"></g></svg>
+<script src="props.js"></script>
+<script src="backgrounds.js"></script>
+<script>
+// Standalone background preview: bg_preview.html?scene=forest&variant=storm&t=3&chars=1
+const q = new URLSearchParams(location.search);
+window.cur = null;
+window.setScene = function (scene, variant) {
+  const w = document.getElementById("world"); w.innerHTML = "";
+  const b = scene === "forest" ? Backgrounds.forest(variant || "day") : Backgrounds[scene]();
+  w.appendChild(b.g);
+  if (q.get("chars")) { // stand-in silhouettes where characters will stand
+    for (const x of [600, 1300]) w.appendChild(Props.el("rect", { x: x - 90, y: 340, width: 180, height: 650, rx: 80, fill: "#000", opacity: 0.25 }));
+  }
+  if (b.fg) w.appendChild(b.fg);
+  window.cur = b; return document.querySelectorAll("#world *").length;
+};
+window.frame = function (t) { cur.update(t); };
+window.setScene(q.get("scene") || "castle", q.get("variant"));
+window.frame(parseFloat(q.get("t") || "0"));
+</script></body></html>

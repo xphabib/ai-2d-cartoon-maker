@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Generated build artifacts & rendered videos
+build/
+output/
+
+# Media / large binary files (reference video, user voiceovers, previews)
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.mp3
+*.wav
+*.m4a
+*.ogg
+*.flac
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.log
