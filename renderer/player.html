@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cartoon Player</title>
+<style>
+  html, body { margin:0; height:100%; background:#111; color:#eee; font-family:system-ui,sans-serif; overflow:hidden; }
+  #wrap { position:absolute; inset:0 0 56px 0; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  #holder { position:relative; width:1920px; height:1080px; transform-origin:center center; flex:none; }
+  #bar { position:absolute; left:0; right:0; bottom:0; height:56px; display:flex; align-items:center; gap:12px; padding:0 14px; background:#1c1c1c; }
+  button, select { background:#333; color:#fff; border:1px solid #555; border-radius:6px; padding:6px 12px; font-size:15px; cursor:pointer; }
+  #seek { flex:1; }
+  #time { font-variant-numeric:tabular-nums; min-width:110px; text-align:center; }
+</style>
+</head>
+<body>
+<div id="wrap"><div id="holder"></div></div>
+<div id="bar">
+  <select id="story"></select>
+  <button id="play">▶ Play</button>
+  <input id="seek" type="range" min="0" max="1000" value="0">
+  <span id="time">0:00 / 0:00</span>
+  <button id="fs">⛶</button>
+</div>
+<audio id="audio" preload="auto"></audio>
+<script>
+const $ = (id) => document.getElementById(id);
+const audio = $("audio"), holder = $("holder");
+let tl = null, playing = false, t = 0, lastWall = 0;
+
+// Load the original index.html markup + scripts into the holder (same-origin).
+async function loadStage() {
+  const html = await (await fetch("index.html")).text();
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const style = document.createElement("style");
+  style.textContent = [...doc.querySelectorAll("style")].map(s => s.textContent).join("\n")
+    .replace("html, body { margin: 0; padding: 0; background: #000; }", "");
+  document.head.appendChild(style);
+  holder.innerHTML = doc.getElementById("stage").outerHTML;
+  for (const f of ["characters.js", "props.js", "backgrounds.js", "engine.js"]) {
+    await new Promise((res, rej) => { const s = document.createElement("script"); s.src = f; s.onload = res; s.onerror = rej; document.body.appendChild(s); });
+  }
+}
+
+function fit() {
+  const w = $("wrap").clientWidth, h = $("wrap").clientHeight;
+  holder.style.transform = `scale(${Math.min(w / 1920, h / 1080)})`;
+}
+addEventListener("resize", fit);
+
+const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+function show(time) {
+  t = Math.max(0, Math.min(tl.total, time));
+  window.renderFrame(t);
+  $("seek").value = (t / tl.total) * 1000;
+  $("time").textContent = `${fmt(t)} / ${fmt(tl.total)}`;
+}
+
+function loop(now) {
+  if (playing) {
+    if (!audio.paused && audio.readyState > 1) t = audio.currentTime;
+    else t += (now - lastWall) / 1000;
+    lastWall = now;
+    if (t >= tl.total) { playing = false; audio.pause(); $("play").textContent = "▶ Play"; }
+    show(t);
+  }
+  requestAnimationFrame(loop);
+}
+
+function play() {
+  if (t >= tl.total - 0.05) show(0);
+  audio.currentTime = t; audio.play().catch(() => {});
+  playing = true; lastWall = performance.now(); $("play").textContent = "⏸ Pause";
+}
+function pause() { playing = false; audio.pause(); $("play").textContent = "▶ Play"; }
+
+async function openStory(name) {
+  pause();
+  const r = await fetch(`../build/${name}/timeline.json`);
+  tl = await r.json();
+  window.setup(tl);
+  await document.fonts.ready;
+  audio.src = `../build/${name}/mix.wav`;
+  history.replaceState(null, "", `?story=${name}`);
+  show(0);
+}
+
+$("play").onclick = () => (playing ? pause() : play());
+$("seek").oninput = (e) => { const was = playing; show((e.target.value / 1000) * tl.total); audio.currentTime = t; if (was) lastWall = performance.now(); };
+$("fs").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+$("story").onchange = (e) => openStory(e.target.value);
+addEventListener("keydown", (e) => { if (e.code === "Space") { e.preventDefault(); $("play").click(); } });
+
+(async () => {
+  await loadStage(); fit();
+  const list = (await (await fetch("/api/stories")).json()).filter(s => s.built).map(s => s.name);
+  if (!list.length) { $("time").textContent = "no builds"; return; }
+  $("story").innerHTML = list.map(n => `<option>${n}</option>`).join("");
+  const want = new URLSearchParams(location.search).get("story");
+  if (want && list.includes(want)) $("story").value = want;
+  await openStory($("story").value);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

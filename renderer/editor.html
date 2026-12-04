@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>Cartoon Studio</title>
+<style>
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:#161616; color:#e8e8e8; font:14px system-ui,sans-serif; overflow:hidden; }
+  #top { height:48px; display:flex; align-items:center; gap:8px; padding:0 12px; background:#222; border-bottom:1px solid #333; }
+  #main { position:absolute; top:48px; bottom:0; left:0; right:0; display:flex; }
+  #beats { width:280px; overflow:auto; border-right:1px solid #333; background:#1b1b1b; }
+  .beat { padding:6px 10px; border-bottom:1px solid #2a2a2a; cursor:pointer; }
+  .beat:hover { background:#252525; } .beat.sel { background:#27406b; }
+  .beat small { color:#999; display:block; } .beat b { color:#9cd; }
+  #center { flex:1; display:flex; flex-direction:column; min-width:0; }
+  #wrap { flex:1; position:relative; overflow:hidden; background:#000; }
+  #holder { position:absolute; left:0; top:0; width:1920px; height:1080px; transform-origin:0 0; }
+  #ctl { height:44px; display:flex; align-items:center; gap:10px; padding:0 10px; background:#1c1c1c; }
+  #seek { flex:1; }
+  #panel { width:380px; overflow:auto; border-left:1px solid #333; background:#1b1b1b; padding:10px; }
+  button, select, input, textarea { background:#2d2d2d; color:#fff; border:1px solid #4a4a4a; border-radius:5px; padding:5px 8px; font:inherit; }
+  button { cursor:pointer; } button:hover { background:#3a3a3a; } button.pri { background:#2a6fd6; border-color:#2a6fd6; }
+  label { display:block; margin:8px 0 2px; color:#aaa; font-size:12px; }
+  textarea, input[type=text], select { width:100%; } input[type=number] { width:70px; }
+  .row { display:flex; gap:6px; align-items:center; } .row > * { flex:1; }
+  h4 { margin:14px 0 4px; color:#9cd; border-top:1px solid #333; padding-top:10px; }
+  #status { margin-left:auto; color:#fc6; max-width:420px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #log { position:fixed; right:10px; bottom:10px; width:480px; max-height:220px; overflow:auto; background:#000d; border:1px solid #444; padding:6px; font:11px monospace; white-space:pre-wrap; display:none; }
+  .cr { display:grid; grid-template-columns:70px 1fr; gap:4px; align-items:center; margin:2px 0; }
+</style>
+</head>
+<body>
+<div id="top">
+  <select id="story" style="width:160px"></select>
+  <button class="pri" id="save">💾 Save</button>
+  <button id="rebuild" title="Regenerate voices/timing (needed after changing text or durations)">🔊 Rebuild audio</button>
+  <button id="render">🎬 Render MP4</button>
+  <a href="player.html" style="color:#9cd">Player</a>
+  <span id="status"></span>
+</div>
+<div id="main">
+  <div id="beats"></div>
+  <div id="center">
+    <div id="wrap"><div id="holder"></div></div>
+    <div id="ctl">
+      <button id="play">▶ Beat</button><button id="playAll">▶ All</button>
+      <input id="seek" type="range" min="0" max="1000" value="0">
+      <span id="time">0:00</span>
+    </div>
+  </div>
+  <div id="panel"></div>
+</div>
+<pre id="log"></pre>
+<audio id="audio" preload="auto"></audio>
+<script>
+const $ = (id) => document.getElementById(id);
+const audio = $("audio"), holder = $("holder");
+const EMO = ["neutral","happy","angry","sad","scared","surprised"];
+const GES = ["","rest","open","cross","stop","point","wave","heart","scared","celebrate","flute","think","hips"];
+const VIEWS = ["","front","back","left","right"];
+const CAMS = ["wide","face:","close:","medium:","full:","two:","zoom:"];
+let name, story, oldTl = null, oldSig = [], sel = 0, tl = null, hasAudio = false, dirtyTiming = false, dirty = false;
+let playing = false, t = 0, lastWall = 0, rangeEnd = null;
+
+const status = (s) => ($("status").textContent = s);
+const sig = (b) => `${b.speaker || ""}|${b.text || ""}|${b.duration || ""}`;
+
+// ---------------- stage ----------------
+async function loadStage() {
+  const html = await (await fetch("index.html")).text();
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const st = document.createElement("style");
+  st.textContent = [...doc.querySelectorAll("style")].map(s => s.textContent).join("\n").replace("html, body { margin: 0; padding: 0; background: #000; }", "");
+  document.head.appendChild(st);
+  holder.innerHTML = doc.getElementById("stage").outerHTML;
+  for (const f of ["characters.js","props.js","backgrounds.js","engine.js"])
+    await new Promise((res, rej) => { const s = document.createElement("script"); s.src = f; s.onload = res; s.onerror = rej; document.body.appendChild(s); });
+}
+function fit() {
+  const w = $("wrap").clientWidth, h = $("wrap").clientHeight, k = Math.min(w / 1920, h / 1080);
+  holder.style.transform = `scale(${k})`; holder.style.left = (w - 1920 * k) / 2 + "px"; holder.style.top = (h - 1080 * k) / 2 + "px";
+}
+addEventListener("resize", fit);
+
+// ---------------- timeline (live, derived from story) ----------------
+function estimate(b) {
+  if (b.speaker && b.text) {
+    const dur = Math.max(1.2, [...b.text].length * 0.075);
+    const env = []; for (let i = 0; i < Math.ceil(dur * story.fps); i++) env.push(+(0.35 + 0.5 * Math.abs(Math.sin(i * 0.7 + i * i * 0.01))).toFixed(2));
+    return { length: 0.35 + dur + 0.55, aOff: 0.35, aDur: dur, env };
+  }
+  return { length: b.duration || 2.0 };
+}
+function timingFor(b, i) {
+  if (oldTl && oldSig[i] === sig(b)) {
+    const o = oldTl.beats[i];
+    const r = { length: o.end - o.start };
+    if (o.env) { r.aOff = o.audioStart - o.start; r.aDur = o.audioEnd - o.audioStart; r.env = o.env; }
+    return r;
+  }
+  return estimate(b);
+}
+function buildTl() {
+  let tt = 0; const beats = [], thunders = []; dirtyTiming = false;
+  story.beats.forEach((b, i) => {
+    const tm = timingFor(b, i);
+    if (!(oldTl && oldSig[i] === sig(b))) dirtyTiming = true;
+    const nb = { ...b, start: +tt.toFixed(3), end: +(tt + tm.length).toFixed(3) };
+    if (tm.env) { nb.audioStart = +(tt + tm.aOff).toFixed(3); nb.audioEnd = +(tt + tm.aOff + tm.aDur).toFixed(3); nb.env = tm.env; }
+    if (b.thunder) thunders.push(+(tt + 0.15).toFixed(3));
+    beats.push(nb); tt += tm.length;
+  });
+  if (oldTl && oldTl.beats.length !== story.beats.length) dirtyTiming = true;
+  tl = { title: story.title, channel: story.channel || "", fps: story.fps, width: story.width, height: story.height, total: +tt.toFixed(3),
+         characters: story.characters, scenes: story.scenes, beats, thunders };
+  hasAudio = !dirtyTiming && !!oldTl;
+}
+function refresh(keepT) {
+  buildTl();
+  window.setup(JSON.parse(JSON.stringify(tl)));
+  const b = tl.beats[sel];
+  show(keepT != null ? Math.min(keepT, tl.total) : (b.start + b.end) / 2 - 0.0);
+  renderList();
+  status(dirty ? (dirtyTiming ? "● unsaved · timing is estimated — press Rebuild audio after saving" : "● unsaved changes") : "");
+}
+function show(time) {
+  t = Math.max(0, Math.min(tl.total, time)); window.renderFrame(t);
+  $("seek").value = t / tl.total * 1000;
+  $("time").textContent = `${t.toFixed(1)}s / ${tl.total.toFixed(1)}s`;
+}
+
+// ---------------- beat list ----------------
+function renderList() {
+  $("beats").innerHTML = story.beats.map((b, i) => {
+    const who = b.speaker ? (story.characters[b.speaker]?.name || b.speaker) : "—";
+    const txt = b.text || (b.title ? "[title]" : b.ending ? "[ending]" : `[silent ${b.duration || 2}s]`);
+    return `<div class="beat ${i === sel ? "sel" : ""}" data-i="${i}"><b>${i + 1}. ${who}</b> <small>${esc(b.scene)} · ${esc(txt)}</small></div>`;
+  }).join("") + `<div class="beat" id="addBeat" style="color:#6c6">＋ add beat after selected</div>`;
+  $("beats").querySelectorAll(".beat[data-i]").forEach(e => e.onclick = () => select(+e.dataset.i));
+  $("addBeat").onclick = () => { const b = story.beats[sel]; story.beats.splice(sel + 1, 0, { scene: b.scene, duration: 2 }); sel++; touch(); renderPanel(); };
+}
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+function select(i) { pause(); sel = i; renderPanel(); refresh(); }
+function touch() { dirty = true; refresh(tl ? t : null); }
+
+// ---------------- edit panel ----------------
+const opt = (arr, v) => arr.map(x => `<option ${x === v ? "selected" : ""} value="${esc(x)}">${esc(x || "—")}</option>`).join("");
+function renderPanel() {
+  const b = story.beats[sel], chars = Object.keys(story.characters), people = chars.filter(c => story.characters[c].look);
+  const scene = story.scenes[b.scene] || {};
+  const cam = Array.isArray(b.camera) ? b.camera.join(" > ") : (b.camera || "");
+  const mapRow = (key, choices) => people.map(c => `<div class="cr"><span>${esc(story.characters[c].name || c)}</span>
+      <select data-map="${key}" data-c="${c}">${opt(choices, (b[key] || {})[c] || "")}</select></div>`).join("");
+  const lookRow = people.map(c => `<div class="cr"><span>${esc(story.characters[c].name || c)}</span>
+      <select data-map="look" data-c="${c}">${opt(["", "camera", ...chars.filter(x => x !== c && story.characters[x].look)], (b.look || {})[c] || "")}</select></div>`).join("");
+  const walkRow = people.map(c => { const w = (b.walk || {})[c] || {}; return `<div class="cr"><span>${esc(story.characters[c].name || c)}</span>
+      <div class="row"><input type="number" placeholder="from" data-walk="from" data-c="${c}" value="${w.from ?? ""}"><input type="number" placeholder="to" data-walk="to" data-c="${c}" value="${w.to ?? ""}"><input type="number" step="0.1" placeholder="delay" data-walk="delay" data-c="${c}" value="${w.delay ?? ""}"></div></div>`; }).join("");
+  const castRow = Object.keys(scene.cast || {}).map(c => { const p = scene.cast[c]; return `<div class="cr"><span>${esc(story.characters[c]?.name || c)}</span>
+      <div class="row">${["x","y","scale"].map(k => `<input type="number" step="${k === "scale" ? 0.01 : 10}" data-cast="${k}" data-c="${c}" value="${p[k] ?? ""}">`).join("")}</div></div>`; }).join("");
+  $("panel").innerHTML = `
+    <div class="row"><button id="up">↑</button><button id="down">↓</button><button id="dup">Duplicate</button><button id="del">🗑 Delete</button></div>
+    <label>Scene</label><select id="f_scene">${opt(Object.keys(story.scenes), b.scene)}</select>
+    <label>Speaker (empty = silent beat)</label><select id="f_speaker">${opt(["", ...chars], b.speaker || "")}</select>
+    <label>Text (spoken + subtitle)</label><textarea id="f_text" rows="3">${esc(b.text || "")}</textarea>
+    <label>Duration (silent beats, sec)</label><input id="f_duration" type="number" step="0.1" value="${b.duration ?? ""}">
+    <label>Camera — e.g. <code>wide</code>, <code>close:raju</code>, <code>wide > close:raju</code></label><input id="f_camera" type="text" value="${esc(cam)}">
+    <div class="row"><div><label>Push</label><input id="f_push" type="number" step="0.01" value="${b.push ?? ""}"></div>
+      <div><label>&nbsp;</label><label style="display:inline"><input type="checkbox" id="f_title" ${b.title ? "checked" : ""}> title</label>
+      <label style="display:inline"><input type="checkbox" id="f_ending" ${b.ending ? "checked" : ""}> end</label>
+      <label style="display:inline"><input type="checkbox" id="f_thunder" ${b.thunder ? "checked" : ""}> thunder</label></div></div>
+    <h4>Emotion (persists)</h4>${mapRow("emotion", ["", ...EMO])}
+    <h4>Gesture (this beat)</h4>${mapRow("gesture", GES)}
+    <h4>View / facing (persists)</h4>${mapRow("view", VIEWS)}
+    <h4>Look at</h4>${lookRow}
+    <h4>Walk (from · to · delay)</h4>${walkRow}
+    <h4>Scene placement: ${esc(b.scene)} (x · y · scale)</h4>${castRow || "<i>no cast</i>"}
+    <h4>Characters</h4>${chars.map(c => charEditor(c)).join("")}
+    <h4>Raw beat JSON</h4><textarea id="raw" rows="8" style="font:11px monospace">${esc(JSON.stringify(b, null, 2))}</textarea><button id="rawApply">Apply JSON</button>`;
+  bindPanel();
+}
+function charEditor(c) {
+  const ch = story.characters[c], l = ch.look; if (!l) return `<div class="cr"><span>${esc(ch.name)}</span><span style="color:#888">narrator</span></div>`;
+  const colors = ["skin","hair","dress","dressShade","trim","pants","eyes"].filter(k => /^#/.test(l[k] || ""));
+  return `<details><summary>${esc(ch.name || c)}</summary>${colors.map(k => `<div class="cr"><span>${k}</span><input type="color" data-look="${k}" data-c="${c}" value="${l[k]}"></div>`).join("")}
+    <div class="cr"><span>voice</span><select data-voice="${c}">${opt(["bn-BD-NabanitaNeural","bn-BD-PradeepNeural","bn-IN-TanishaaNeural","bn-IN-BashkarNeural"], ch.voice)}</select></div></details>`;
+}
+function bindPanel() {
+  const b = story.beats[sel], P = $("panel");
+  const setOrDel = (k, v) => { if (v === "" || v == null || v === false) delete b[k]; else b[k] = v; };
+  const num = (v) => (v === "" ? "" : parseFloat(v));
+  $("f_scene").onchange = e => { b.scene = e.target.value; touch(); renderPanel(); };
+  $("f_speaker").onchange = e => { setOrDel("speaker", e.target.value); touch(); };
+  $("f_text").oninput = e => { setOrDel("text", e.target.value); touch(); };
+  $("f_duration").oninput = e => { setOrDel("duration", num(e.target.value)); touch(); };
+  $("f_push").oninput = e => { setOrDel("push", num(e.target.value)); touch(); };
+  $("f_camera").onchange = e => { const v = e.target.value.trim(); setOrDel("camera", v.includes(">") ? v.split(">").map(s => s.trim()) : v); touch(); };
+  ["title","ending","thunder"].forEach(k => $("f_" + k).onchange = e => { setOrDel(k, e.target.checked); touch(); });
+  P.querySelectorAll("[data-map]").forEach(el => el.onchange = () => { const k = el.dataset.map; b[k] = b[k] || {}; if (el.value) b[k][el.dataset.c] = el.value; else delete b[k][el.dataset.c]; if (!Object.keys(b[k]).length) delete b[k]; touch(); });
+  P.querySelectorAll("[data-walk]").forEach(el => el.oninput = () => { const c = el.dataset.c; b.walk = b.walk || {}; const w = b.walk[c] = b.walk[c] || {}; const v = num(el.value);
+    if (v === "") delete w[el.dataset.walk]; else w[el.dataset.walk] = v; if (w.to == null) delete b.walk[c]; if (!Object.keys(b.walk).length) delete b.walk; touch(); });
+  P.querySelectorAll("[data-cast]").forEach(el => el.oninput = () => { const v = num(el.value); if (v !== "") story.scenes[b.scene].cast[el.dataset.c][el.dataset.cast] = v; touch(); });
+  P.querySelectorAll("[data-look]").forEach(el => el.oninput = () => { story.characters[el.dataset.c].look[el.dataset.look] = el.value; touch(); });
+  P.querySelectorAll("[data-voice]").forEach(el => el.onchange = () => { story.characters[el.dataset.voice].voice = el.value; dirty = true; status("● voice changed — Save, then Rebuild audio"); });
+  $("up").onclick = () => { if (sel > 0) { [story.beats[sel-1], story.beats[sel]] = [story.beats[sel], story.beats[sel-1]]; sel--; touch(); renderPanel(); } };
+  $("down").onclick = () => { if (sel < story.beats.length-1) { [story.beats[sel+1], story.beats[sel]] = [story.beats[sel], story.beats[sel+1]]; sel++; touch(); renderPanel(); } };
+  $("dup").onclick = () => { story.beats.splice(sel + 1, 0, JSON.parse(JSON.stringify(b))); sel++; touch(); renderPanel(); };
+  $("del").onclick = () => { if (story.beats.length > 1 && confirm("Delete this beat?")) { story.beats.splice(sel, 1); sel = Math.min(sel, story.beats.length - 1); touch(); renderPanel(); } };
+  $("rawApply").onclick = () => { try { story.beats[sel] = JSON.parse($("raw").value); touch(); renderPanel(); } catch (e) { alert("Invalid JSON: " + e.message); } };
+}
+
+// ---------------- playback ----------------
+function pause() { playing = false; rangeEnd = null; audio.pause(); $("play").textContent = "▶ Beat"; }
+function playFrom(a, b) {
+  t = a; rangeEnd = b; playing = true; lastWall = performance.now();
+  if (hasAudio) { audio.currentTime = a; audio.play().catch(() => {}); }
+  $("play").textContent = "⏸";
+}
+$("play").onclick = () => { if (playing) return pause(); const b = tl.beats[sel]; playFrom(b.start, b.end); };
+$("playAll").onclick = () => { if (playing) return pause(); playFrom(0, tl.total); };
+$("seek").oninput = e => { pause(); show(e.target.value / 1000 * tl.total); };
+addEventListener("keydown", e => { if (e.code === "Space" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $("play").click(); } });
+function loop(now) {
+  if (playing) {
+    if (hasAudio && !audio.paused && audio.readyState > 1) t = audio.currentTime; else t += (now - lastWall) / 1000;
+    lastWall = now;
+    if (t >= (rangeEnd ?? tl.total)) { pause(); }
+    else {
+      show(t);
+      const i = tl.beats.findIndex(b => t >= b.start && t < b.end);
+      if (i >= 0 && i !== sel && rangeEnd === tl.total) { sel = i; renderList(); renderPanel(); }
+    }
+  }
+  requestAnimationFrame(loop);
+}
+
+// ---------------- load / save / jobs ----------------
+async function openStory(n) {
+  pause(); name = n; dirty = false;
+  story = await (await fetch(`/api/story/${n}`)).json();
+  oldTl = null;
+  try { const r = await fetch(`../build/${n}/timeline.json`, { cache: "no-store" }); if (r.ok) oldTl = await r.json(); } catch {}
+  oldSig = oldTl ? oldTl.beats.map(sig) : [];
+  // a stale timeline (beats edited by hand outside the editor) is detected by signature at build time
+  if (oldTl && oldTl.beats.length === story.beats.length && story.beats.some((b, i) => sig(b) !== oldSig[i])) oldTl = null;
+  audio.src = oldTl ? `../build/${n}/mix.wav?` + Date.now() : "";
+  sel = 0; history.replaceState(null, "", `?story=${n}`);
+  renderPanel(); refresh(0);
+  const b = tl.beats[0]; show(b.start + Math.min(0.8, (b.end - b.start) / 2));
+}
+$("story").onchange = e => { if (!dirty || confirm("Discard unsaved changes?")) openStory(e.target.value); else $("story").value = name; };
+$("save").onclick = async () => {
+  const r = await fetch(`/api/story/${name}`, { method: "POST", body: JSON.stringify({ story, timeline: dirtyTiming ? null : tl }) });
+  if (r.ok) { dirty = false; status(dirtyTiming ? "✔ saved (story.json) · timing changed → press Rebuild audio" : "✔ saved"); if (!dirtyTiming) { oldTl = tl; oldSig = tl.beats.map(sig); } }
+  else status("save failed");
+};
+async function job(kind) {
+  if (dirty) await $("save").onclick();
+  const r = await fetch(`/api/${kind}/${name}`, { method: "POST" });
+  if (!r.ok) return status("another job is running");
+  $("log").style.display = "block"; poll(kind);
+}
+async function poll(kind) {
+  const j = await (await fetch("/api/job")).json();
+  $("log").textContent = `[${j.name}]\n` + j.log; $("log").scrollTop = 1e9;
+  if (j.running) return setTimeout(() => poll(kind), 1000);
+  if (kind === "rebuild") { await openStory(name); status("✔ audio rebuilt"); }
+  else status("✔ render finished → output/" + name + ".mp4");
+}
+$("rebuild").onclick = () => job("rebuild");
+$("render").onclick = () => job("render");
+addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+(async () => {
+  await loadStage(); fit();
+  const list = await (await fetch("/api/stories")).json();
+  $("story").innerHTML = list.map(s => `<option value="${s.name}">${s.name}${s.built ? "" : " (not built)"}</option>`).join("");
+  const want = new URLSearchParams(location.search).get("story");
+  if (want && list.some(s => s.name === want)) $("story").value = want;
+  await openStory($("story").value); fit();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
